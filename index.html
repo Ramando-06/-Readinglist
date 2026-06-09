@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Dikka — a simple bookmark and reading list" />
+    <title>Dikka — Reading List</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="header">
+        <div class="header__brand">
+          <h1>Dikka</h1>
+          <p class="header__tagline">Your bookmark &amp; reading list</p>
+        </div>
+        <button type="button" class="btn btn--primary" id="btn-add" aria-haspopup="dialog">
+          + Add link
+        </button>
+      </header>
+
+      <section class="toolbar" aria-label="Filters">
+        <div class="search">
+          <input
+            type="search"
+            id="search"
+            placeholder="Search title, URL, or notes…"
+            autocomplete="off"
+            aria-label="Search bookmarks"
+          />
+        </div>
+        <div class="filters">
+          <button type="button" class="filter-btn is-active" data-filter="all">All</button>
+          <button type="button" class="filter-btn" data-filter="to-read">To read</button>
+          <button type="button" class="filter-btn" data-filter="read">Read</button>
+        </div>
+        <div class="tag-filters" id="tag-filters" aria-label="Filter by tag"></div>
+      </section>
+
+      <main>
+        <ul class="bookmark-list" id="bookmark-list" aria-live="polite"></ul>
+        <p class="empty-state" id="empty-state" hidden>
+          No bookmarks yet. Click <strong>Add link</strong> to save your first one.
+        </p>
+      </main>
+    </div>
+
+    <dialog class="modal" id="bookmark-modal" aria-labelledby="modal-title">
+      <form id="bookmark-form" method="dialog">
+        <header class="modal__header">
+          <h2 id="modal-title">Add bookmark</h2>
+          <button type="button" class="btn btn--icon" id="btn-close" aria-label="Close">&times;</button>
+        </header>
+
+        <div class="modal__body">
+          <label class="field">
+            <span class="field__label">Title</span>
+            <input type="text" id="field-title" required placeholder="Article or page title" />
+          </label>
+
+          <label class="field">
+            <span class="field__label">URL</span>
+            <input type="url" id="field-url" required placeholder="https://…" />
+          </label>
+
+          <label class="field">
+            <span class="field__label">Tags <span class="field__hint">(comma-separated)</span></span>
+            <input type="text" id="field-tags" placeholder="tech, essays, recipes" />
+          </label>
+
+          <label class="field">
+            <span class="field__label">Notes</span>
+            <textarea id="field-notes" rows="3" placeholder="Why you saved this…"></textarea>
+          </label>
+
+          <fieldset class="field field--inline">
+            <legend class="field__label">Status</legend>
+            <label class="radio">
+              <input type="radio" name="status" value="to-read" checked />
+              To read
+            </label>
+            <label class="radio">
+              <input type="radio" name="status" value="read" />
+              Read
+            </label>
+          </fieldset>
+        </div>
+
+        <footer class="modal__footer">
+          <button type="button" class="btn" id="btn-cancel">Cancel</button>
+          <button type="submit" class="btn btn--primary">Save</button>
+        </footer>
+      </form>
+    </dialog>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
